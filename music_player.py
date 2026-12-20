@@ -13,8 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 SONG_DIR = BASE_DIR / "song"
 
 load_dotenv(BASE_DIR / ".env")
-API_KEY = os.getenv("YOUTUBE_API_KEY")
-
+API_KEY = st.secrets.get("YOUTUBE_API_KEY", os.getenv("YOUTUBE_API_KEY"))
 st.set_page_config(
     page_title="SurSagar - Music Player",
     page_icon="🎵",
